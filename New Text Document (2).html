@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محرر ملفات .bin الاحترافي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2c3e50;
+            --secondary-light: #34495e;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --border-radius: 8px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* قسم التحميل */
+        .upload-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .upload-area {
+            border: 3px dashed var(--primary);
+            border-radius: var(--border-radius);
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .upload-area:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-color: var(--primary-dark);
+        }
+
+        .upload-area i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .upload-area h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .upload-area p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #219653;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+        }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        /* محرر الملفات */
+        .editor-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+            display: none;
+        }
+
+        .file-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+
+        .file-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-details i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .editor-container {
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .editor-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .editor-body {
+            overflow-x: auto;
+            height: 500px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .hex-container {
+            display: flex;
+        }
+
+        .offset-column {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-right: 1px solid #ddd;
+            min-width: 100px;
+            text-align: center;
+            color: var(--gray);
+            font-weight: bold;
+        }
+
+        .hex-column {
+            flex: 1;
+            padding: 10px;
+        }
+
+        .hex-row {
+            display: flex;
+            margin-bottom: 5px;
+        }
+
+        .hex-byte {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hex-byte:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .hex-byte.selected {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .text-column {
+            padding: 10px;
+            border-left: 1px solid #ddd;
+            min-width: 200px;
+            background-color: #f8f9fa;
+        }
+
+        .text-row {
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* أدوات البحث */
+        .tools-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+            display: none;
+        }
+
+        .tool-group {
+            margin-bottom: 25px;
+        }
+
+        .tool-group h4 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tool-group h4 i {
+            color: var(--primary);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* معلومات الملفات */
+        .files-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            display: none;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .file-card {
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .file-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .file-card-header i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .file-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .file-card-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .file-card-actions button:hover {
+            color: var(--primary);
+        }
+
+        /* الفوتر */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* رسائل */
+        .message {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(39, 174, 96, 0.2);
+        }
+
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(231, 76, 60, 0.2);
+        }
+
+        /* متجاوب */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hex-container {
+                flex-direction: column;
+            }
+            
+            .text-column {
+                border-left: none;
+                border-top: 1px solid #ddd;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .upload-section, .editor-section, .tools-section, .files-section {
+                padding: 20px;
+            }
+            
+            .file-info {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-code"></i>
+                    <h1>محرر <span>ملفات .bin</span></h1>
+                </div>
+                <nav class="nav-links">
+                    <a href="#" id="nav-upload"><i class="fas fa-upload"></i> رفع ملف</a>
+                    <a href="#" id="nav-editor"><i class="fas fa-edit"></i> المحرر</a>
+                    <a href="#" id="nav-tools"><i class="fas fa-tools"></i> الأدوات</a>
+                    <a href="#" id="nav-files"><i class="fas fa-folder-open"></i> الملفات</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- رسائل -->
+        <div class="message" id="message"></div>
+
+        <!-- قسم التحميل -->
+        <section class="upload-section" id="upload-section">
+            <div class="section-title">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h2>رفع ملف .bin</h2>
+            </div>
+            
+            <div class="upload-area" id="upload-area">
+                <i class="fas fa-file-upload"></i>
+                <h3>اسحب وأفلت ملف .bin هنا</h3>
+                <p>أو انقر لاختيار ملف من جهازك</p>
+                <p>الحد الأقصى لحجم الملف: 10 ميجابايت</p>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn" id="upload-btn">
+                    <i class="fas fa-folder-open"></i> اختر ملف
+                </button>
+                <input type="file" id="file-input" accept=".bin" style="display: none;">
+            </div>
+            
+            <div class="file-info" id="uploaded-file-info" style="display: none;">
+                <div class="file-details">
+                    <i class="fas fa-file"></i>
+                    <div>
+                        <h4 id="file-name"></h4>
+                        <p id="file-size"></p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="btn btn-success" id="open-editor-btn">
+                        <i class="fas fa-edit"></i> فتح في المحرر
+                    </button>
+                    <button class="btn btn-danger" id="remove-file-btn">
+                        <i class="fas fa-trash"></i> إزالة الملف
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- محرر الملفات -->
+        <section class="editor-section" id="editor-section">
+            <div class="section-title">
+                <i class="fas fa-edit"></i>
+                <h2>محرر ملفات .bin</h2>
+            </div>
+            
+            <div class="file-info">
+                <div class="file-details">
+                    <i class="fas fa-file-code"></i>
+                    <div>
+                        <h4 id="editor-file-name">لم يتم تحميل ملف بعد</h4>
+                        <p id="editor-file-size">--</p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="btn btn-success" id="save-file-btn">
+                        <i class="fas fa-save"></i> حفظ التغييرات
+                    </button>
+                    <button class="btn" id="download-file-btn">
+                        <i class="fas fa-download"></i> تحميل الملف
+                    </button>
+                    <button class="btn btn-warning" id="backup-file-btn">
+                        <i class="fas fa-copy"></i> نسخة احتياطية
+                    </button>
+                </div>
+            </div>
+            
+            <div class="editor-container">
+                <div class="editor-header">
+                    <div>عرض سداسي عشري</div>
+                    <div>عرض نصي</div>
+                </div>
+                <div class="editor-body">
+                    <div class="hex-container">
+                        <div class="offset-column" id="offset-column"></div>
+                        <div class="hex-column" id="hex-column"></div>
+                        <div class="text-column" id="text-column"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                <div>
+                    <button class="btn" id="prev-page-btn">
+                        <i class="fas fa-arrow-right"></i> الصفحة السابقة
+                    </button>
+                    <button class="btn" id="next-page-btn">
+                        الصفحة التالية <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+                <div>
+                    <span id="page-info">الصفحة 1 من 1</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- أدوات البحث -->
+        <section class="tools-section" id="tools-section">
+            <div class="section-title">
+                <i class="fas fa-tools"></i>
+                <h2>أدوات البحث والاستبدال</h2>
+            </div>
+            
+            <div class="tool-group">
+                <h4><i class="fas fa-search"></i> بحث في الملف</h4>
+                <div class="input-group">
+                    <input type="text" id="search-input" placeholder="أدخل النص أو الرمز السداسي العشري للبحث عنه">
+                    <button class="btn" id="search-btn"><i class="fas fa-search"></i> بحث</button>
+                </div>
+                <div id="search-results"></div>
+            </div>
+            
+            <div class="tool-group">
+                <h4><i class="fas fa-exchange-alt"></i> استبدال في الملف</h4>
+                <div class="input-group">
+                    <input type="text" id="find-input" placeholder="النص أو الرمز المراد البحث عنه">
+                    <input type="text" id="replace-input" placeholder="النص أو الرمز البديل">
+                    <button class="btn btn-warning" id="replace-btn"><i class="fas fa-exchange-alt"></i> استبدال</button>
+                </div>
+                <div id="replace-results"></div>
+            </div>
+            
+            <div class="tool-group">
+                <h4><i class="fas fa-info-circle"></i> معلومات الملف</h4>
+                <div id="file-stats">
+                    <p>لم يتم تحميل ملف بعد. يرجى تحميل ملف .bin لعرض المعلومات.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- معلومات الملفات -->
+        <section class="files-section" id="files-section">
+            <div class="section-title">
+                <i class="fas fa-folder-open"></i>
+                <h2>الملفات المحفوظة</h2>
+            </div>
+            
+            <div class="files-grid" id="files-grid">
+                <div class="file-card">
+                    <div class="file-card-header">
+                        <i class="fas fa-file"></i>
+                        <div class="file-card-actions">
+                            <button title="تحميل"><i class="fas fa-download"></i></button>
+                            <button title="حذف"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <h4>مثال.bin</h4>
+                    <p>الحجم: 2.5 كيلوبايت</p>
+                    <p>آخر تعديل: 2023-10-15</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" id="clear-files-btn">
+                    <i class="fas fa-trash"></i> مسح كل الملفات المحفوظة
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>محرر ملفات .bin الاحترافي &copy; 2023 | تم التطوير بلغة JavaScript بحتة</p>
+            <p>جميع العمليات تتم على جهازك ولا يتم رفع الملفات إلى أي خادم</p>
+        </div>
+    </footer>
+
+    <script>
+        // عناصر DOM
+        const uploadSection = document.getElementById('upload-section');
+        const editorSection = document.getElementById('editor-section');
+        const toolsSection = document.getElementById('tools-section');
+        const filesSection = document.getElementById('files-section');
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const uploadBtn = document.getElementById('upload-btn');
+        const messageDiv = document.getElementById('message');
+        const openEditorBtn = document.getElementById('open-editor-btn');
+        const removeFileBtn = document.getElementById('remove-file-btn');
+        const uploadedFileInfo = document.getElementById('uploaded-file-info');
+        const fileName = document.getElementById('file-name');
+        const fileSize = document.getElementById('file-size');
+        const editorFileName = document.getElementById('editor-file-name');
+        const editorFileSize = document.getElementById('editor-file-size');
+        const saveFileBtn = document.getElementById('save-file-btn');
+        const downloadFileBtn = document.getElementById('download-file-btn');
+        const backupFileBtn = document.getElementById('backup-file-btn');
+        const prevPageBtn = document.getElementById('prev-page-btn');
+        const nextPageBtn = document.getElementById('next-page-btn');
+        const pageInfo = document.getElementById('page-info');
+        const offsetColumn = document.getElementById('offset-column');
+        const hexColumn = document.getElementById('hex-column');
+        const textColumn = document.getElementById('text-column');
+        const searchBtn = document.getElementById('search-btn');
+        const replaceBtn = document.getElementById('replace-btn');
+        const clearFilesBtn = document.getElementById('clear-files-btn');
+        
+        // متغيرات التطبيق
+        let currentFile = null;
+        let fileData = null;
+        let currentPage = 1;
+        const bytesPerPage = 256;
+        let selectedByteIndex = -1;
+        
+        // التنقل بين الأقسام
+        document.getElementById('nav-upload').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('upload');
+        });
+        
+        document.getElementById('nav-editor').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('editor');
+        });
+        
+        document.getElementById('nav-tools').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('tools');
+        });
+        
+        document.getElementById('nav-files').addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('files');
+        });
+        
+        function showSection(section) {
+            // إخفاء كل الأقسام
+            uploadSection.style.display = 'none';
+            editorSection.style.display = 'none';
+            toolsSection.style.display = 'none';
+            filesSection.style.display = 'none';
+            
+            // إظهار القسم المطلوب
+            if (section === 'upload') {
+                uploadSection.style.display = 'block';
+            } else if (section === 'editor') {
+                editorSection.style.display = 'block';
+                if (currentFile) {
+                    renderHexEditor();
+                }
+            } else if (section === 'tools') {
+                toolsSection.style.display = 'block';
+                if (currentFile) {
+                    updateFileStats();
+                }
+            } else if (section === 'files') {
+                filesSection.style.display = 'block';
+                loadSavedFiles();
+            }
+        }
+        
+        // رفع الملف
+        uploadBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        // سحب وإفلات الملفات
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = 'rgba(52, 152, 219, 0.15)';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = 'rgba(52, 152, 219, 0.05)';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = 'rgba(52, 152, 219, 0.05)';
+            
+            if (e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                if (file.name.toLowerCase().endsWith('.bin')) {
+                    handleFileSelection(file);
+                } else {
+                    showMessage('يرجى اختيار ملف بصيغة .bin فقط', 'error');
+                }
+            }
+        });
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                if (file.name.toLowerCase().endsWith('.bin')) {
+                    handleFileSelection(file);
+                } else {
+                    showMessage('يرجى اختيار ملف بصيغة .bin فقط', 'error');
+                }
+            }
+        });
+        
+        function handleFileSelection(file) {
+            // التحقق من حجم الملف (10MB كحد أقصى)
+            if (file.size > 10 * 1024 * 1024) {
+                showMessage('حجم الملف كبير جداً. الحد الأقصى هو 10 ميجابايت', 'error');
+                return;
+            }
+            
+            currentFile = file;
+            
+            // عرض معلومات الملف
+            fileName.textContent = file.name;
+            fileSize.textContent = formatFileSize(file.size);
+            uploadedFileInfo.style.display = 'flex';
+            
+            // تحديث معلومات المحرر
+            editorFileName.textContent = file.name;
+            editorFileSize.textContent = formatFileSize(file.size);
+            
+            // قراءة الملف
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const arrayBuffer = e.target.result;
+                fileData = new Uint8Array(arrayBuffer);
+                showMessage('تم تحميل الملف بنجاح!', 'success');
+                
+                // إذا كان المستخدم في قسم المحرر، قم بتحديثه
+                if (editorSection.style.display === 'block') {
+                    renderHexEditor();
+                }
+                
+                // تحديث قسم الأدوات
+                updateFileStats();
+            };
+            
+            reader.onerror = function() {
+                showMessage('حدث خطأ في قراءة الملف', 'error');
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+        
+        // فتح المحرر
+        openEditorBtn.addEventListener('click', () => {
+            showSection('editor');
+            renderHexEditor();
+        });
+        
+        // إزالة الملف
+        removeFileBtn.addEventListener('click', () => {
+            currentFile = null;
+            fileData = null;
+            uploadedFileInfo.style.display = 'none';
+            showMessage('تمت إزالة الملف', 'success');
+            
+            if (editorSection.style.display === 'block') {
+                editorFileName.textContent = 'لم يتم تحميل ملف بعد';
+                editorFileSize.textContent = '--';
+                hexColumn.innerHTML = '';
+                textColumn.innerHTML = '';
+                offsetColumn.innerHTML = '';
+            }
+        });
+        
+        // عرض رسالة
+        function showMessage(text, type) {
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // تنسيق حجم الملف
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 بايت';
+            const k = 1024;
+            const sizes = ['بايت', 'كيلوبايت', 'ميجابايت', 'جيجابايت'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // عرض المحرر السداسي العشري
+        function renderHexEditor() {
+            if (!fileData) return;
+            
+            offsetColumn.innerHTML = '';
+            hexColumn.innerHTML = '';
+            textColumn.innerHTML = '';
+            
+            const totalPages = Math.ceil(fileData.length / bytesPerPage);
+            const startIndex = (currentPage - 1) * bytesPerPage;
+            const endIndex = Math.min(startIndex + bytesPerPage, fileData.length);
+            
+            // تحديث معلومات الصفحة
+            pageInfo.textContent = `الصفحة ${currentPage} من ${totalPages}`;
+            
+            // تعطيل أزرار التنقل عند الضرورة
+            prevPageBtn.disabled = currentPage === 1;
+            nextPageBtn.disabled = currentPage === totalPages;
+            
+            // عرض البيانات
+            for (let i = startIndex; i < endIndex; i += 16) {
+                const rowEnd = Math.min(i + 16, endIndex);
+                
+                // عرض الإزاحة
+                const offsetDiv = document.createElement('div');
+                offsetDiv.className = 'offset-row';
+                offsetDiv.textContent = i.toString(16).toUpperCase().padStart(8, '0');
+                offsetColumn.appendChild(offsetDiv);
+                
+                // عرض البيانات السداسية
+                const hexRow = document.createElement('div');
+                hexRow.className = 'hex-row';
+                
+                // عرض البيانات النصية
+                const textRow = document.createElement('div');
+                textRow.className = 'text-row';
+                
+                for (let j = i; j < rowEnd; j++) {
+                    const byteValue = fileData[j];
+                    
+                    // إنشاء عنصر البايت السداسي
+                    const hexByte = document.createElement('div');
+                    hexByte.className = 'hex-byte';
+                    hexByte.textContent = byteValue.toString(16).toUpperCase().padStart(2, '0');
+                    hexByte.dataset.index = j;
+                    
+                    hexByte.addEventListener('click', () => {
+                        // إزالة التحديد السابق
+                        const previouslySelected = document.querySelector('.hex-byte.selected');
+                        if (previouslySelected) {
+                            previouslySelected.classList.remove('selected');
+                        }
+                        
+                        // تحديد البايت الجديد
+                        hexByte.classList.add('selected');
+                        selectedByteIndex = j;
+                        
+                        // عرض خيارات التعديل
+                        showByteEditOptions(j, byteValue);
+                    });
+                    
+                    hexRow.appendChild(hexByte);
+                    
+                    // عرض المحرف المقابل
+                    const charElement = document.createElement('span');
+                    let char = '.';
+                    if (byteValue >= 32 && byteValue <= 126) {
+                        char = String.fromCharCode(byteValue);
+                    }
+                    charElement.textContent = char;
+                    textRow.appendChild(charElement);
+                }
+                
+                hexColumn.appendChild(hexRow);
+                textColumn.appendChild(textRow);
+            }
+        }
+        
+        // عرض خيارات تعديل البايت
+        function showByteEditOptions(index, value) {
+            // يمكن توسيع هذه الوظيفة في المستقبل
+            showMessage(`تم تحديد البايت في الموضع ${index} (القيمة: 0x${value.toString(16).toUpperCase()})`, 'success');
+        }
+        
+        // التنقل بين الصفحات
+        prevPageBtn.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderHexEditor();
+            }
+        });
+        
+        nextPageBtn.addEventListener('click', () => {
+            const totalPages = Math.ceil(fileData.length / bytesPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderHexEditor();
+            }
+        });
+        
+        // حفظ الملف
+        saveFileBtn.addEventListener('click', () => {
+            if (!fileData) {
+                showMessage('لا يوجد ملف محمل للحفظ', 'error');
+                return;
+            }
+            
+            // في الواقع، سيتم حفظ التغييرات في الذاكرة
+            // يمكن إضافة وظيفة لتنزيل الملف المعدل
+            showMessage('تم حفظ التغييرات في الذاكرة', 'success');
+        });
+        
+        // تنزيل الملف
+        downloadFileBtn.addEventListener('click', () => {
+            if (!fileData) {
+                showMessage('لا يوجد ملف محمل للتنزيل', 'error');
+                return;
+            }
+            
+            const blob = new Blob([fileData], { type: 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentFile.name.replace('.bin', '_modified.bin');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showMessage('تم بدء تنزيل الملف', 'success');
+        });
+        
+        // إنشاء نسخة احتياطية
+        backupFileBtn.addEventListener('click', () => {
+            if (!fileData) {
+                showMessage('لا يوجد ملف محمل لإنشاء نسخة احتياطية', 'error');
+                return;
+            }
+            
+            // حفظ في localStorage (محدود بـ 5MB عادة)
+            try {
+                const backup = {
+                    name: currentFile.name,
+                    size: currentFile.size,
+                    data: Array.from(fileData),
+                    timestamp: new Date().toISOString()
+                };
+                
+                // الحصول على النسخ الاحتياطية الحالية
+                let backups = JSON.parse(localStorage.getItem('binEditorBackups') || '[]');
+                
+                // إضافة النسخة الجديدة
+                backups.push(backup);
+                
+                // حفظ فقط آخر 10 نسخ
+                if (backups.length > 10) {
+                    backups = backups.slice(-10);
+                }
+                
+                localStorage.setItem('binEditorBackups', JSON.stringify(backups));
+                showMessage('تم إنشاء نسخة احتياطية وحفظها محلياً', 'success');
+                
+                // تحديث قسم الملفات إذا كان مفتوحاً
+                if (filesSection.style.display === 'block') {
+                    loadSavedFiles();
+                }
+            } catch (e) {
+                showMessage('تعذر حفظ النسخة الاحتياطية. قد يكون التخزين المحلي ممتلئاً.', 'error');
+            }
+        });
+        
+        // البحث في الملف
+        searchBtn.addEventListener('click', () => {
+            const searchInput = document.getElementById('search-input').value.trim();
+            if (!searchInput) {
+                showMessage('يرجى إدخال نص للبحث', 'error');
+                return;
+            }
+            
+            if (!fileData) {
+                showMessage('لا يوجد ملف محمل للبحث', 'error');
+                return;
+            }
+            
+            // البحث كنص أو سداسي عشري
+            const searchResults = document.getElementById('search-results');
+            searchResults.innerHTML = '';
+            
+            let searchBytes;
+            if (searchInput.startsWith('0x')) {
+                // البحث السداسي العشري
+                const hexStr = searchInput.substring(2).replace(/\s/g, '');
+                if (hexStr.length % 2 !== 0) {
+                    showMessage('يجب أن يكون طول الرمز السداسي العشري زوجياً', 'error');
+                    return;
+                }
+                
+                searchBytes = [];
+                for (let i = 0; i < hexStr.length; i += 2) {
+                    const byte = parseInt(hexStr.substr(i, 2), 16);
+                    if (isNaN(byte)) {
+                        showMessage('الرمز السداسي العشري غير صالح', 'error');
+                        return;
+                    }
+                    searchBytes.push(byte);
+                }
+            } else {
+                // البحث النصي
+                searchBytes = [];
+                for (let i = 0; i < searchInput.length; i++) {
+                    searchBytes.push(searchInput.charCodeAt(i));
+                }
+            }
+            
+            // البحث عن التطابقات
+            const matches = [];
+            for (let i = 0; i <= fileData.length - searchBytes.length; i++) {
+                let match = true;
+                for (let j = 0; j < searchBytes.length; j++) {
+                    if (fileData[i + j] !== searchBytes[j]) {
+                        match = false;
+                        break;
+                    }
+                }
+                
+                if (match) {
+                    matches.push(i);
+                }
+            }
+            
+            // عرض النتائج
+            if (matches.length === 0) {
+                searchResults.innerHTML = '<p style="color: var(--gray);">لم يتم العثور على نتائج.</p>';
+            } else {
+                const resultsText = document.createElement('p');
+                resultsText.innerHTML = `تم العثور على ${matches.length} نتيجة.`;
+                searchResults.appendChild(resultsText);
+                
+                const firstFew = matches.slice(0, 5);
+                firstFew.forEach(matchIndex => {
+                    const matchElement = document.createElement('div');
+                    matchElement.style.marginTop = '10px';
+                    matchElement.style.padding = '10px';
+                    matchElement.style.backgroundColor = 'var(--light)';
+                    matchElement.style.borderRadius = 'var(--border-radius)';
+                    
+                    let preview = '';
+                    for (let j = 0; j < Math.min(searchBytes.length, 16); j++) {
+                        if (matchIndex + j < fileData.length) {
+                            preview += fileData[matchIndex + j].toString(16).padStart(2, '0') + ' ';
+                        }
+                    }
+                    
+                    matchElement.innerHTML = `
+                        <strong>الموضع: 0x${matchIndex.toString(16).toUpperCase()}</strong><br>
+                        <small>${preview}...</small>
+                    `;
+                    
+                    searchResults.appendChild(matchElement);
+                });
+                
+                if (matches.length > 5) {
+                    const moreText = document.createElement('p');
+                    moreText.textContent = `و ${matches.length - 5} نتيجة إضافية...`;
+                    moreText.style.marginTop = '10px';
+                    moreText.style.color = 'var(--gray)';
+                    searchResults.appendChild(moreText);
+                }
+            }
+            
+            showMessage(`تم العثور على ${matches.length} نتيجة`, 'success');
+        });
+        
+        // الاستبدال في الملف
+        replaceBtn.addEventListener('click', () => {
+            const findInput = document.getElementById('find-input').value.trim();
+            const replaceInput = document.getElementById('replace-input').value.trim();
+            
+            if (!findInput || !replaceInput) {
+                showMessage('يرجى ملء كل من حقل البحث وحقل الاستبدال', 'error');
+                return;
+            }
+            
+            if (!fileData) {
+                showMessage('لا يوجد ملف محمل للاستبدال', 'error');
+                return;
+            }
+            
+            // تحويل المدخلات إلى بايتات
+            let findBytes, replaceBytes;
+            
+            // تحويل نص البحث
+            if (findInput.startsWith('0x')) {
+                const hexStr = findInput.substring(2).replace(/\s/g, '');
+                if (hexStr.length % 2 !== 0) {
+                    showMessage('يجب أن يكون طول الرمز السداسي العشري للبحث زوجياً', 'error');
+                    return;
+                }
+                
+                findBytes = [];
+                for (let i = 0; i < hexStr.length; i += 2) {
+                    const byte = parseInt(hexStr.substr(i, 2), 16);
+                    if (isNaN(byte)) {
+                        showMessage('الرمز السداسي العشري للبحث غير صالح', 'error');
+                        return;
+                    }
+                    findBytes.push(byte);
+                }
+            } else {
+                findBytes = [];
+                for (let i = 0; i < findInput.length; i++) {
+                    findBytes.push(findInput.charCodeAt(i));
+                }
+            }
+            
+            // تحويل نص الاستبدال
+            if (replaceInput.startsWith('0x')) {
+                const hexStr = replaceInput.substring(2).replace(/\s/g, '');
+                if (hexStr.length % 2 !== 0) {
+                    showMessage('يجب أن يكون طول الرمز السداسي العشري للاستبدال زوجياً', 'error');
+                    return;
+                }
+                
+                replaceBytes = [];
+                for (let i = 0; i < hexStr.length; i += 2) {
+                    const byte = parseInt(hexStr.substr(i, 2), 16);
+                    if (isNaN(byte)) {
+                        showMessage('الرمز السداسي العشري للاستبدال غير صالح', 'error');
+                        return;
+                    }
+                    replaceBytes.push(byte);
+                }
+            } else {
+                replaceBytes = [];
+                for (let i = 0; i < replaceInput.length; i++) {
+                    replaceBytes.push(replaceInput.charCodeAt(i));
+                }
+            }
+            
+            // البحث عن التطابقات والاستبدال
+            let replacementCount = 0;
+            for (let i = 0; i <= fileData.length - findBytes.length; i++) {
+                let match = true;
+                for (let j = 0; j < findBytes.length; j++) {
+                    if (fileData[i + j] !== findBytes[j]) {
+                        match = false;
+                        break;
+                    }
+                }
+                
+                if (match) {
+                    // استبدال البايتات
+                    for (let j = 0; j < replaceBytes.length; j++) {
+                        if (i + j < fileData.length) {
+                            fileData[i + j] = replaceBytes[j];
+                        }
+                    }
+                    replacementCount++;
+                    
+                    // إذا كان طول الاستبدال مختلفاً، نحتاج إلى تعديل حجم المصفوفة
+                    // (هذا الجزء معقد ويتطلب إعادة إنشاء المصفوفة بالكامل)
+                    // في هذا المثال، سنقوم فقط بالاستبدال إذا كان الطول متساوياً
+                    if (findBytes.length !== replaceBytes.length) {
+                        showMessage('تعذر الاستبدال لأن طول البحث يختلف عن طول الاستبدال. يتطلب ذلك ميزات أكثر تطوراً.', 'error');
+                        return;
+                    }
+                }
+            }
+            
+            // تحديث المحرر
+            renderHexEditor();
+            
+            // عرض النتائج
+            const replaceResults = document.getElementById('replace-results');
+            replaceResults.innerHTML = `<p>تم استبدال ${replacementCount} ظهور.</p>`;
+            
+            showMessage(`تم استبدال ${replacementCount} ظهور بنجاح`, 'success');
+        });
+        
+        // تحديث إحصائيات الملف
+        function updateFileStats() {
+            if (!fileData) return;
+            
+            const fileStats = document.getElementById('file-stats');
+            
+            // حساب بعض الإحصائيات البسيطة
+            let asciiCount = 0;
+            let zeroCount = 0;
+            let maxValue = 0;
+            let minValue = 255;
+            
+            for (let i = 0; i < fileData.length; i++) {
+                const byte = fileData[i];
+                if (byte >= 32 && byte <= 126) asciiCount++;
+                if (byte === 0) zeroCount++;
+                if (byte > maxValue) maxValue = byte;
+                if (byte < minValue) minValue = byte;
+            }
+            
+            const asciiPercent = ((asciiCount / fileData.length) * 100).toFixed(2);
+            const zeroPercent = ((zeroCount / fileData.length) * 100).toFixed(2);
+            
+            fileStats.innerHTML = `
+                <p><strong>الحجم:</strong> ${fileData.length} بايت (${formatFileSize(fileData.length)})</p>
+                <p><strong>النسبة المئوية لنصوص ASCII:</strong> ${asciiPercent}%</p>
+                <p><strong>النسبة المئوية للبايتات الصفرية:</strong> ${zeroPercent}%</p>
+                <p><strong>أعلى قيمة بايت:</strong> 0x${maxValue.toString(16).toUpperCase()} (${maxValue})</p>
+                <p><strong>أقل قيمة بايت:</strong> 0x${minValue.toString(16).toUpperCase()} (${minValue})</p>
+            `;
+        }
+        
+        // تحميل الملفات المحفوظة
+        function loadSavedFiles() {
+            try {
+                const backups = JSON.parse(localStorage.getItem('binEditorBackups') || '[]');
+                const filesGrid = document.getElementById('files-grid');
+                
+                filesGrid.innerHTML = '';
+                
+                if (backups.length === 0) {
+                    filesGrid.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--gray);">لا توجد ملفات محفوظة.</p>';
+                    return;
+                }
+                
+                // عرض الملفات المحفوظة
+                backups.forEach((backup, index) => {
+                    const fileCard = document.createElement('div');
+                    fileCard.className = 'file-card';
+                    
+                    const date = new Date(backup.timestamp);
+                    const formattedDate = date.toLocaleDateString('ar-SA');
+                    
+                    fileCard.innerHTML = `
+                        <div class="file-card-header">
+                            <i class="fas fa-file-archive"></i>
+                            <div class="file-card-actions">
+                                <button title="تحميل" onclick="restoreBackup(${index})"><i class="fas fa-download"></i></button>
+                                <button title="حذف" onclick="deleteBackup(${index})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <h4>${backup.name}</h4>
+                        <p><strong>الحجم:</strong> ${formatFileSize(backup.size)}</p>
+                        <p><strong>آخر تعديل:</strong> ${formattedDate}</p>
+                    `;
+                    
+                    filesGrid.appendChild(fileCard);
+                });
+            } catch (e) {
+                console.error('Error loading saved files:', e);
+            }
+        }
+        
+        // استعادة نسخة احتياطية
+        window.restoreBackup = function(index) {
+            try {
+                const backups = JSON.parse(localStorage.getItem('binEditorBackups') || '[]');
+                if (index >= 0 && index < backups.length) {
+                    const backup = backups[index];
+                    
+                    // تحويل البيانات إلى Uint8Array
+                    fileData = new Uint8Array(backup.data);
+                    
+                    // إنشاء كائن ملف وهمي
+                    currentFile = {
+                        name: backup.name,
+                        size: backup.size
+                    };
+                    
+                    // تحديث العرض
+                    fileName.textContent = backup.name;
+                    fileSize.textContent = formatFileSize(backup.size);
+                    uploadedFileInfo.style.display = 'flex';
+                    
+                    editorFileName.textContent = backup.name;
+                    editorFileSize.textContent = formatFileSize(backup.size);
+                    
+                    // عرض المحرر
+                    showSection('editor');
+                    renderHexEditor();
+                    
+                    showMessage('تم استعادة النسخة الاحتياطية بنجاح', 'success');
+                }
+            } catch (e) {
+                showMessage('حدث خطأ في استعادة النسخة الاحتياطية', 'error');
+            }
+        };
+        
+        // حذف نسخة احتياطية
+        window.deleteBackup = function(index) {
+            try {
+                let backups = JSON.parse(localStorage.getItem('binEditorBackups') || '[]');
+                if (index >= 0 && index < backups.length) {
+                    backups.splice(index, 1);
+                    localStorage.setItem('binEditorBackups', JSON.stringify(backups));
+                    loadSavedFiles();
+                    showMessage('تم حذف النسخة الاحتياطية بنجاح', 'success');
+                }
+            } catch (e) {
+                showMessage('حدث خطأ في حذف النسخة الاحتياطية', 'error');
+            }
+        };
+        
+        // مسح كل الملفات المحفوظة
+        clearFilesBtn.addEventListener('click', () => {
+            if (confirm('هل أنت متأكد من رغبتك في مسح كل الملفات المحفوظة؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                localStorage.removeItem('binEditorBackups');
+                loadSavedFiles();
+                showMessage('تم مسح جميع الملفات المحفوظة', 'success');
+            }
+        });
+        
+        // التهيئة الأولية
+        showSection('upload');
+    </script>
+</body>
+</html>
